@@ -1,0 +1,38 @@
+name: Beamable Deploy Plan
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  deploy-plan:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Restore Beamable CLI
+        run: dotnet tool restore
+
+      - name: Beamable Init
+        run: dotnet beam login --email ${{ secrets.BEAM_EMAIL }} --password ${{secrets.BEAM_PASSWORD}}
+
+
+      - name: Beamable Me
+        run: dotnet beam me
+
+      - name: Beamable Deploy Plan
+        run: dotnet beam deploy plan --quiet --out deploy-plan.json
+
+      - name: Upload Deploy Plan
+        uses: actions/upload-artifact@v4
+        with:
+          name: deploy-plan
+          path: deploy-plan.json
