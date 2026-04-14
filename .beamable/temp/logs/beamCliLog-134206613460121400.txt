@@ -1,0 +1,72 @@
+command prep (make logs) took 105
+command prep (app context) took 141
+Checking for command redirect. is-local=[False] running-version=[7.0.1] project-version=[]
+command prep (past proxy) took 141
+Using standard unix docker uri=[unix:/var/run/docker.sock]
+GET call: /basic/beamo/manifest/current
+Calling: Method: GET, RequestUri: 'https://api.beamable.com/basic/beamo/manifest/current', Version: 1.1, Content: System.Net.Http.ByteArrayContent, Headers:
+{
+  Content-Type: application/json
+}
+cached manifest is a miss.
+RESULT: StatusCode: 200, ReasonPhrase: 'OK', Version: 1.1, Content: System.Net.Http.HttpConnectionResponseContent, Headers:
+{
+  Date: Tue, 14 Apr 2026 17:29:06 GMT
+  Connection: close
+  Access-Control-Allow-Origin: *
+  Server: akka-http/10.1.15
+  Content-Type: application/json
+  Content-Length: 985
+}
+RESPONSE BODY:
+{"manifest":{"id":"a4d8b077-1804-495c-8da0-2f7a4fa50a46","manifest":[{"serviceName":"BuildThisPlease","enabled":true,"imageId":"5c27514a208a","templateId":"small","comments":"","containerHealthCheckPort":6565,"dependencies":[],"archived":false,"imageCpuArch":"amd64","components":[],"checksum":"60fbe7d12638729da2f9e22973fbfc93"},{"serviceName":"Beam11921Rc1","enabled":false,"imageId":"ca376f0fd596","templateId":"small","comments":"","containerHealthCheckPort":6565,"dependencies":[],"archived":false,"imageCpuArch":"amd64","components":[],"checksum":"6dfde68149f5cea7dfc2705f4093da7a"},{"serviceName":"DemoService","enabled":false,"imageId":"71bd775535c8","templateId":"small","comments":"","containerHealthCheckPort":6565,"dependencies":[],"archived":false,"imageCpuArch":"","components":[],"checksum":"87e4926d8c76033006676884605314e1"}],"created":1720812479,"createdByAccountId":1342796133294080,"checksum":"899a9ef53939b407258a9136ab72e6ac","comments":"","storageReference":[]}}
+Found csproj=[/Users/chrishanna/Documents/SAM/FileLockIssue/services/CommonA/CommonA.csproj] - 1
+Found csproj=[/Users/chrishanna/Documents/SAM/FileLockIssue/services/ServA/ServA.csproj] - 181
+Found csproj=[/Users/chrishanna/Documents/SAM/FileLockIssue/services/ServB/ServB.csproj] - 253
+filtering csproj files only took 345
+csproj linq non-null files took 345
+Gathering csprojs took 350.9837 
+set beam enabled for service=[services/ServA/ServA.csproj] prop=[] value=[True]
+set beam enabled for service=[services/ServB/ServB.csproj] prop=[] value=[True]
+Finishing manifest took 7.4118 
+Setting routing header=[micro_ServA:chriss-macbook-pro-2_59e8e38ad189aefe093dfa7d74e18841,micro_ServB:chriss-macbook-pro-2_59e8e38ad189aefe093dfa7d74e18841]
+command prep took 1029
+app context= {
+  "IsDryRun": false,
+  "PreferRemoteFederation": false,
+  "UsePipeOutput": true,
+  "ShowRawOutput": false,
+  "ShowPrettyOutput": false,
+  "DotnetPath": "dotnet",
+  "DockerPath": "docker",
+  "IgnoreBeamoIds": [],
+  "ExecutingVersion": "7.0.1",
+  "IsLocalProject": false,
+  "LocalProjectVersion": null,
+  "ShouldUseLogFile": true,
+  "ShouldMaskLogs": true,
+  "ShouldEmitLogs": false,
+  "Token": {
+    "access_token": "<hidden_token last4=(24f4)>",
+    "refresh_token": "<hidden_token last4=(1dfa)>",
+    "expires_at": "2026-04-14T13:32:06.002218-04:00",
+    "expires_in": 180000,
+    "issued_at": "2026-04-14T13:29:06.002218-04:00",
+    "cid": "1338004997867618",
+    "pid": "DE_1338004997867621"
+  },
+  "Cid": "1338004997867618",
+  "Pid": "DE_1338004997867621",
+  "Host": "https://api.beamable.com",
+  "EngineCalling": null,
+  "EngineSdkVersion": null,
+  "EngineVersion": null,
+  "RefreshToken": "<hidden_token last4=(1dfa)>",
+  "WorkingDirectory": "/Users/chrishanna/Documents/SAM/FileLockIssue/services/CommonA",
+  "LogSwitch": {
+    "Level": 2
+  }
+}
+running command=[ShareCodeCommand] with parsed arguments {"dllPath":"bin/Debug/netstandard2.1//CommonA.dll","dependencyPrefixBlackList":["Newtonsoft","Unity.Beamable","UnityEngine","Unity.Addressables","System"]}
+linked unity projects=[]
+command execution took 1048

@@ -1,0 +1,12 @@
+{
+  "additionalProjectPaths": [],
+  "ignoredProjectPaths": [],
+  "host": "https://api.beamable.com",
+  "cid": "1338004997867618",
+  "pid": "DE_1338004997867619",
+  "otelConfig": {
+    "BeamCliAllowTelemetry": true,
+    "BeamCliTelemetryLogLevel": "Warning",
+    "BeamCliTelemetryMaxSize": 524288000
+  }
+}
