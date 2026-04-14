@@ -1,0 +1,21 @@
+# Beamable
+.beamable/temp/
+.beamable/local/
+
+# .NET
+bin/
+obj/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+packages/
+*.nupkg
+*.snupkg
+
+# Rider
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
